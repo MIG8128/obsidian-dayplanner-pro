@@ -1,6 +1,6 @@
 # Dayloom User Guide
 
-> The user guide for **Dayloom** (version 4.4.7), a time-blocking planner for Obsidian.
+> The user guide for **Dayloom** (version 4.4.15), a time-blocking planner for Obsidian.
 > It walks through everything step by step, so you can follow along even if you are new to Obsidian.
 > Available languages: [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
@@ -9,13 +9,14 @@
 ## Contents
 
 1. [What is Dayloom? Key concepts](#1-what-is-dayloom-key-concepts)
-2. [Google Calendar OAuth 2.0 setup](#2-google-calendar-oauth-20-setup)
+2. [Google Calendar & subscribed calendars](#2-google-calendar--subscribed-calendars)
 3. [Settings, tab by tab](#3-settings-tab-by-tab)
 4. [The side drawer & timeboxing workflow](#4-the-side-drawer--timeboxing-workflow)
-5. [Views, search, selection & shortcuts](#5-views-search-selection--shortcuts)
-6. [Touch: phones, tablets & touchscreen laptops](#6-touch-phones-tablets--touchscreen-laptops)
-7. [Task syntax & inline code blocks](#7-task-syntax--inline-code-blocks)
-8. [FAQ & troubleshooting](#8-faq--troubleshooting)
+5. [Morning plan & evening review](#5-morning-plan--evening-review)
+6. [Views, search, selection & shortcuts](#6-views-search-selection--shortcuts)
+7. [Touch: phones, tablets & touchscreen laptops](#7-touch-phones-tablets--touchscreen-laptops)
+8. [Task syntax & inline code blocks](#8-task-syntax--inline-code-blocks)
+9. [FAQ & troubleshooting](#9-faq--troubleshooting)
 
 ---
 
@@ -31,50 +32,58 @@ There is no separate database: everything lives in your own Markdown files.
 
 | Feature | Description |
 | --- | --- |
-| 6 views | Day timeline, N-day (2–14 days), Week, Month, Board (Kanban / Priority), List |
-| Timeboxing | Drag tasks onto time slots; resize blocks with their top / bottom bars |
-| Drag anywhere | Carry a task across days, weeks and even views (Day → Month or Board) without letting go |
-| Side drawer | Mini calendar, Today's Tasks with 🎯 Focus, Overdue and Undated tasks, daily Stats (desktop and tablets) |
-| Search | `/` or `Ctrl/Cmd+F` turns the header into a search bar; `Enter` lists every match |
-| Multi-select & delete | Ctrl/Cmd+click or box selection; `Delete` removes tasks and events, with one Undo |
-| Google Calendar | Read, edit, create and delete events; sync timed tasks to a calendar |
-| Reminders | In-app or system notifications at the start time (or 5–30 min before), with a chime |
-| Touch | Long-press drag on phones, tablets and touchscreen laptops; swipes to change dates on phones |
+| Views | Daily, N-day (2–14 days), Week, Monthly, Board (Scheduled / Priority / Deadline) and List, plus a month / year page |
+| Timeboxing | Drag tasks onto time slots; resize blocks from their top / bottom edge |
+| Drag anywhere | Carry a task across days, weeks and even views (Daily → Monthly or Board) without letting go |
+| Side drawer | Mini calendar, Overdue, Today's Tasks with 🎯 Focus, Deadlines, Unscheduled, and Stats for the range on screen |
+| Smart quick-add | Type "Report fri 3pm 1h !high" and the date, time, length and priority are filled in for you |
+| Deadlines | A 📅 due date, optionally with a time, drawn as a flag on the timeline, counted down in the drawer, with reminders |
+| Morning plan & evening review | A daily popup to sort leftover tasks in the morning and wrap up the day in the evening |
+| Google Calendar | Read, edit, create and delete events; sync timed tasks to a calendar; desktop **Sign in with Google** and a **Calendars** switcher to show/hide calendars and tasks per device |
+| Subscribed calendars | Show any .ics / webcal calendar (Outlook, school, holidays) read-only, without Google |
+| Reminders | In-app or system notifications with soft chimes, for tasks, events, all-day tasks and deadlines |
+| Touch | Long-press drag, pinch to zoom, two-finger paging while holding a card, swipes to change dates |
 | Inline views | Embed the planner in any note with a ```` ```dayloom ```` code block, with filters |
 | Tasks compatible | Uses the Obsidian Tasks emoji syntax (📅 ⏳ 🛫 ✅ ❌ 🔁 🔺⏫🔼🔽⏬) |
-| Themes & languages | Follows your Obsidian theme; English, 한국어, 日本語, 简体中文 |
+| Themes & languages | Follows your Obsidian theme (its background, images and glass included); English, 한국어, 日本語, 简体中文 |
 
-### Two windows: Dayloom and Dayloom Compact
+### Three windows: Dayloom, Dayloom Compact and Dayloom Calendar
 
 | Name | How to open | What it is |
 | --- | --- | --- |
 | **Dayloom** | Ribbon calendar icon *Open Dayloom*, or the command `Open Dayloom` | The main tab, with every view and (on desktop and tablets) the side drawer |
-| **Dayloom Compact** | Ribbon clock-calendar icon *Open Dayloom Compact*, or the command `Open Dayloom Compact` | A small planner docked in the right sidebar. It uses the phone layout: a bottom bar with **Daily · List · Monthly · Board** and **More** |
+| **Dayloom Compact** | Ribbon clock-calendar icon *Open Dayloom Compact*, or the command `Open Dayloom Compact` | A small planner docked in the right sidebar. It uses the phone layout: a top row with **Daily · Monthly · Board · More** |
+| **Dayloom Calendar** | The command `Open Dayloom Calendar (sidebar)` | A month calendar for Obsidian's sidebar that opens daily and weekly notes; in a tall sidebar, the drawer's Tasks and Stats panels show below it |
 
 > 💡 Open the **command palette** with `Ctrl+P` (`Cmd+P` on Mac) and type "Dayloom" to see every command:
-> `Open Dayloom`, `Open Dayloom Compact`, `Go to Today`, `Toggle Side Drawer`, `Insert Inline View (dayloom block)`, `Show Keyboard Shortcuts` and `What's New (Release Notes)`.
+> `Open Dayloom`, `Open Dayloom Compact`, `Open Dayloom Calendar (sidebar)`, `Go to Today`, `Toggle Side Drawer`, `Plan Today`, `Review Today`, `Insert Inline View (dayloom block)`, `Show Keyboard Shortcuts` and `What's New (Release Notes)`.
 
 ### Basic concepts
 
 - **A task is one checkbox line.** Write `- [ ] Write the report` and Dayloom picks it up.
 - **The date** comes from `⏳ 2026-10-07` (scheduled), then `📅 2026-10-07` (due), then the **daily note's file name**.
   A task written in a daily note such as `2026-10-07.md` belongs to that day without any date of its own.
-- **The time** is written as `⏰09:00-10:30`. Timed tasks become blocks on the timeline; untimed ones sit in the "All Day" row.
+- **The time** is written as `⏰09:00-10:30`. Timed tasks become blocks on the timeline; untimed ones sit in the "All day" row.
+- **The deadline** is `📅 2026-10-10`, with an optional time as `[dueTime:: 17:00]`. A task with only a 📅 is not scheduled: it waits in the drawer's Unscheduled and Deadlines sections until you give it a slot.
+- **The estimate** `⏱ 30m` says how long a task should take. It sets the block's length when you drop it on the timeline.
 - **The status** is the character in the checkbox: `[ ]` to do, `[/]` in progress, `[x]` done, `[-]` cancelled.
 
 ### What's New
 
-After an update, a **What's New** window lists the changes once. Open it again any time with the command `What's New (Release Notes)` or with **View Release Notes** in Settings → General.
+After an update, **What's New** opens once in a tab of its own, in the planner's language. Open it again any time with the command `What's New (Release Notes)` or with **View Release Notes** in Settings → General.
 
 ---
 
-## 2. Google Calendar OAuth 2.0 setup
+## 2. Google Calendar & subscribed calendars
 
-Google Calendar is **optional**. Every task feature in Dayloom works without it.
+Both are **optional**. Every task feature in Dayloom works without them.
 
-### How Dayloom signs in
+- **Subscribed calendars** (.ics / webcal links) take a minute to set up and are read-only. See [Subscribed calendars](#subscribed-calendars-ics--webcal) below.
+- **Google Calendar** lets you edit events and sync your tasks to a calendar, but needs a one-time OAuth setup (20–30 minutes).
 
-Dayloom has **no "Sign in with Google" button.** Instead, you enter three values in the settings:
+### How Dayloom signs in to Google
+
+You enter two app credentials in Settings (`Google Client ID` and `Google Client Secret`), and then get a long-lived `Google Refresh Token`:
 
 | Setting | What it is | Looks like |
 | --- | --- | --- |
@@ -82,9 +91,11 @@ Dayloom has **no "Sign in with Google" button.** Instead, you enter three values
 | `Google Client Secret` | That app's secret key | `GOCSPX-xxxx` |
 | `Google Refresh Token` | A long-lived token used to get new access tokens | `1//0xxxx` |
 
+- **On a computer**, click **Sign in with Google** in Settings → Google Calendar: Dayloom opens Google in your browser and fills in `Google Refresh Token` for you (no OAuth Playground needed).
+- **On a phone or tablet** (or if you prefer), sign in on a computer and let vault sync carry the token, or obtain a refresh token manually via the OAuth 2.0 Playground and paste it in.
+
 With these, Dayloom fetches short-lived access tokens from Google (`https://oauth2.googleapis.com/token`) by itself and keeps them in memory only.
-So your job is to **① create an OAuth app in Google Cloud and ② obtain a refresh token once.**
-Taken slowly, it takes 20–30 minutes.
+So your job is to **① create an OAuth app in Google Cloud and ② sign in once (or paste a refresh token).**
 
 > ⚠️ The Google Cloud console changes its layout often. If a menu is named a little differently, look for the item with the same meaning.
 
@@ -120,19 +131,28 @@ Taken slowly, it takes 20–30 minutes.
 
 ### Step 4: Create the OAuth client ID / secret
 
-Dayloom's settings describe these as an *OAuth Web Client*, so create a **Web application** client.
+Dayloom's settings describe these as an *OAuth Web Client*, so create a **Web application** client (a **Desktop app** client also works with **Sign in with Google** and needs no redirect URI).
 
 1. Open **APIs & Services → Credentials → Create credentials → OAuth client ID**
    (or *Google Auth Platform → Clients → Create client*).
 2. **Application type**: `Web application`
 3. **Name**: anything, e.g. `Dayloom Web Client`
-4. Under **Authorized redirect URIs**, add exactly this address (Google's own token tool, used in the next step):
+4. Under **Authorized redirect URIs**, add this address for **Sign in with Google** on desktop:
    ```
-   https://developers.google.com/oauthplayground
+   http://127.0.0.1:42813
    ```
+   *(Optional manual fallback: if you plan to use Google's OAuth 2.0 Playground instead, also add `https://developers.google.com/oauthplayground`.)*
 5. Click **Create**. The **Client ID** and **Client secret** appear: copy both somewhere safe.
 
-### Step 5: Get a refresh token (OAuth 2.0 Playground)
+### Step 5: Sign in (or get a refresh token manually)
+
+#### Option A: Sign in with Google on desktop (recommended)
+
+Once you enter your Client ID and Client Secret in Step 6, click **Sign in with Google** right in Settings → Google Calendar. Your browser opens Google's consent screen; allow access and Dayloom fills in `Google Refresh Token` automatically.
+
+#### Option B: Manual fallback (OAuth 2.0 Playground)
+
+If you prefer pasting the token yourself or only have a mobile device:
 
 1. Open the [OAuth 2.0 Playground](https://developers.google.com/oauthplayground).
 2. Click the **gear (⚙️, OAuth 2.0 configuration)** at the top right.
@@ -154,23 +174,24 @@ Dayloom's settings describe these as an *OAuth Web Client*, so create a **Web ap
 ### Step 6: Enter the values in Dayloom
 
 1. Open Obsidian **Settings (⚙️) → Community plugins → Dayloom**.
-2. Click the **☁️ Google Calendar** tab at the top.
+2. Click the **Google Calendar** tab at the top.
 3. Turn on **Enable Google Calendar Integration**.
-4. Under **Google Calendar OAuth 2.0 (sync & editing)**, paste:
+4. Under **Google Calendar OAuth 2.0 (sync & editing)** (below the calendar list), paste:
    - `Google Client ID`
    - `Google Client Secret`
-   - `Google Refresh Token`
+5. Click **Sign in with Google** on a computer (or paste `Google Refresh Token` manually). On mobile, sign in on a computer and let vault sync carry the token, or paste it below.
 
    Stray spaces or line breaks from copying are removed automatically.
 
 ### Step 7: Add the calendars you want to see
 
-1. On the same tab, click **+ Add Calendar** next to **Google Calendars 📅**.
+1. At the top of the **Google Calendar** tab, click **+ Add Calendar** next to **Google Calendars 📅**.
 2. Fill in the new row:
-   - **Checkbox**: on = shown, off = hidden
+   - **Checkbox**: on = connected (fetched and synced), off = disconnected. *(To temporarily hide a connected calendar from views on this device, use the header's **Calendars** button instead.)*
    - **Name**: the name shown in Dayloom (e.g. Work, Personal)
    - **ID**: `primary` (your main calendar) or the calendar's ID
-   - **Color**: the color of this calendar's events
+   - **Task sync**: click to mark this calendar as the target for timed task sync (see Step 8)
+   - **Color**: the color of this calendar's events (or, on the Task sync row, your unified task color)
 3. To find the ID of another calendar:
    Google Calendar on the web → the calendar's **⋮ → Settings and sharing → Integrate calendar → Calendar ID**
    (usually `xxxx@group.calendar.google.com`; the main calendar's ID is your Gmail address).
@@ -178,34 +199,47 @@ Dayloom's settings describe these as an *OAuth Web Client*, so create a **Web ap
 
 ### Step 8: Choose a calendar for task sync (optional)
 
-Pick a calendar under **Task Sync Google Calendar** and every task with a date and a time gets an event in that calendar.
+Click **Task sync** on a calendar row and every task with a date and a time gets an event in that calendar.
+Because that calendar holds your tasks, **its colour picker becomes your task colour** (if the calendar colour and your existing task colour differ, Dayloom asks once which to keep). **Local Task Color** only appears when no calendar is marked **Task sync**.
 
-> 💡 **Recommended**: create a **dedicated calendar** in Google Calendar (e.g. `Obsidian Tasks`), add it in Step 7, and pick it here.
+> 💡 **Recommended**: create a **dedicated calendar** in Google Calendar (e.g. `Obsidian Tasks`), add it in Step 7, and mark it **Task sync**.
 > To avoid duplicates, Dayloom **does not show the sync calendar's events as events** on the timeline (the tasks are already there).
 > If you pick your main calendar, its meetings will disappear from the timeline too.
 
 ### Step 9: Test the connection
 
 1. Open Dayloom.
-2. Click the **sync** button (↻) in the header, or press `F5`. (On phones: **More → Sync**.)
+2. Click the **Sync** button (↻) in the header, or press `F5`. (On phones and in Compact: **More → Sync**.)
 3. A "✅ …" notice and your events on the timeline mean it works.
-4. If it fails, an OAuth error notice appears → see the [FAQ](#8-faq--troubleshooting).
+4. If it fails, an OAuth error notice appears → see the [FAQ](#9-faq--troubleshooting).
 
 ### How sync works
 
 | Action | Result |
 | --- | --- |
 | **Sync button / `F5` / `Ctrl+R` (`Cmd+R`)** | Re-reads your vault's tasks, refetches the events in view, and pushes timed tasks to the sync calendar (from 60 days ago to 365 days ahead) |
-| **Right-click (or long-press) the sync button** | Opens *Synchronize Tasks with Google Calendar 📤*: pick a target calendar and click **Sync Tasks Now** |
+| **Sync once after startup** (on by default) | One minute after Obsidian starts, once file sync has settled, Dayloom syncs once by itself. It waits while you type |
+| **Right-click (or long-press) the Sync button** | Opens *Synchronize Tasks with Google Calendar 📤*: pick a target calendar and click **Sync Tasks Now** |
 | **Editing a task inside Dayloom** (drag, edit dialog, checkbox…) | That one task is updated in Google Calendar right away |
 | **Editing the text in a note** | **Not** sent automatically; the next Sync sends it |
-| Removing a task's date / time | If Dayloom created its event, the event is deleted from the calendar |
+| Removing a task's date or time | Its Google event is deleted. Sync also removes events left behind earlier |
 | Deleting a synced task in Dayloom | Its calendar copy is deleted too |
 
 - Synced task lines end with `[gcalId:: …]`. That links the task to its event, so don't delete it.
 - Sync only deletes **events Dayloom created.** Your meetings, invitations and other events are never removed by sync.
 - Dragging, resizing or editing a Google event on the timeline saves the change to Google Calendar immediately, with an **Undo** button.
-- Events you have seen are cached, so the planner shows them instantly on the next start and refreshes them in the background.
+- In Daily, N-day and Week, drop a timed Google event on the **All day** row to make it an all-day event, or an all-day event on a time slot to give it a time. All-day events can also be dropped on another day.
+- Events you have seen are cached in each device's local storage (not in the vault), so the planner shows them instantly on the next start and refreshes them in the background.
+
+### Subscribed calendars (.ics / webcal)
+
+Show any calendar that has a public or secret link, such as Outlook, a school timetable or public holidays, **without Google**.
+
+1. Settings → **Google Calendar** tab → **Subscribed calendars (.ics)** → **Add calendar link**.
+2. Give it a name and a colour, and paste its `.ics` or `webcal://` link.
+3. Its events appear read-only beside your tasks in every view. Repeats, exceptions and time zones are handled.
+
+Each device downloads the calendars itself (every 30 minutes, and on Sync) and keeps them outside the vault. **Refresh now** downloads them at once. Fit It In counts their events as busy time.
 
 ---
 
@@ -213,16 +247,16 @@ Pick a calendar under **Task Sync Google Calendar** and every task with a date a
 
 Settings are split into five tabs:
 
-`⚙️ General` · `⏱️ Timeline` · `☁️ Google Calendar` · `🔔 Notifications` · `📱 View/Display`
+`General` · `Timeline` · `Google Calendar` · `Notifications` · `View/Display`
 
 > Setting names are shown in your chosen language; this guide uses the English names.
 
-### ⚙️ General
+### General
 
 | Setting | What it does | Suggested value |
 | --- | --- | --- |
 | **Language / 언어** | Dayloom's display language: `Auto (Obsidian Default)`, `English`, `한국어`, `日本語`, `简体中文`. Applies immediately | `Auto` |
-| **Release notes** | **View Release Notes** opens What's New for the installed version | — |
+| **Release notes** | **View Release Notes** opens What's New | — |
 | **Default Task File Path** | The note new tasks are saved to (quick capture, double-click on the timeline). Created if missing | `Day Planner.md` (default) or `Inbox/Tasks.md` |
 | **Excluded Files & Folders** | Folders / notes not scanned for tasks (see below) | Templates, Archive |
 | **Daily Notes Folder Path** | Where your daily notes live | e.g. `Daily` |
@@ -261,7 +295,7 @@ Rules are managed as **chips**, like Obsidian's search filters.
 
 > `*` matches within one folder level, `**` across levels. Matching ignores case.
 
-### ⏱️ Timeline
+### Timeline
 
 | Setting | What it does | Suggested value |
 | --- | --- | --- |
@@ -269,40 +303,52 @@ Rules are managed as **chips**, like Obsidian's search filters.
 | **Separate Dayloom and Dayloom Compact Heights** | Zoom the main and Compact views independently | Off |
 | **Timeline Hour Height (…)** | Height of one hour in pixels (30–180) | `60` (default); `90`+ for busy days |
 | **Timeline Start Hour / End Hour** | The hours shown on the timeline. Also the **working hours used by Fit It In** | e.g. `7` – `23` |
-| **Default Task Duration (minutes)** | Length an untimed task gets when dropped on the timeline (1–1440). Also used when several tasks are dropped back to back | `60` (default); `25` for Pomodoro |
+| **Default Task Duration (minutes)** | Length an untimed task without an estimate gets when dropped on the timeline (1–1440). Also used when several tasks are dropped back to back | `60` (default); `25` for Pomodoro |
+| **Deadline Look-ahead (days)** | How many days ahead the drawer's Deadlines section lists tasks (1–60). Missed deadlines are always listed | `7` |
+| **Overdue "Move" menu** | Which dates the **Move** button on overdue drawer cards offers (tomorrow, in 2 days, next Monday, next week, next month, pick a date). Turn them all off to hide the button | Your choice |
 
-> 💡 You can also change the hour height with the **zoom** control (🔍) in the header (on phones: **More → Timeline zoom**).
+> 💡 You can also change the hour height with the **zoom** control in the header, or by pinching on a touch screen (on phones: **More → Timeline zoom**).
 
-### ☁️ Google Calendar
+### Google Calendar
 
 | Setting | What it does |
 | --- | --- |
 | **Enable Google Calendar Integration** | Turns the integration on or off |
-| **Task Sync Google Calendar** | The calendar timed tasks are synced to ([Step 8](#step-8-choose-a-calendar-for-task-sync-optional)) |
-| **Google Client ID / Client Secret / Refresh Token** | OAuth credentials ([section 2](#2-google-calendar-oauth-20-setup)) |
-| **Google Calendars 📅** | The calendars to show: enabled, name, ID, color, Delete |
-| **Local Task Color** | Accent color of your vault tasks, set right next to the calendar colors |
+| **Google Calendars 📅** | Connected calendars: checkbox (fetch & sync), name, ID, **Task sync** button ([Step 8](#step-8-choose-a-calendar-for-task-sync-optional)), color (sets task color on the Task sync row), Delete |
+| **Local Task Color** | Accent color of your vault tasks (shown only when no calendar is marked **Task sync**) |
+| **Sync once after startup** | Syncs once, one minute after Obsidian starts |
+| **Google Client ID / Client Secret / Sign in with Google / Refresh Token** | OAuth credentials and desktop browser sign-in ([section 2](#2-google-calendar--subscribed-calendars)) |
+| **Subscribed calendars (.ics)** | Read-only calendars from a link ([see above](#subscribed-calendars-ics--webcal)) |
 
-### 🔔 Notifications
+### Notifications
 
 | Setting | Options | Notes |
 | --- | --- | --- |
 | **Reminder Type** | `Off` / `Auto` / `In-app notice` / `System notification` | **Auto (recommended)**: an in-app notice with a chime while Obsidian is in front, a system notification otherwise |
-| **Reminder Timing** | `At event start time` (default) / `5`, `10`, `15`, `30 minutes before` | When to remind you |
-| **Reminder Sound** | On / off; 🔊 plays a test chime | A short chime with in-app notices (system notifications use your OS sound) |
+| **Reminder Timing** | `At event start time` (default) / `5`, `10`, `15`, `30 minutes before` | When to remind you of a start |
+| **Reminder Sound** | A chime per occasion: *Task / event starts*, *Deadline*, *All-day task*, *Morning plan*, *Evening review* | Pick **Bright**, **Gentle**, **Hopeful**, **Dreamy**, **Calm** or **No sound**; 🔊 plays it |
 | **Remind for Tasks** | On / off | Tasks dated today that have a start time (`⏰HH:mm`) |
 | **Remind for Google Calendar Events** | On / off | Today's timed Google events (all-day events are skipped) |
+| ⏳ **All-day tasks: On the day / The day before** | An hour, or Off | Tasks with a date but no time are reminded on their day (and optionally the day before) at this hour |
+| 📅 **Deadlines with a time** | At the due time / hours before / 1 day before, or Off | For deadlines with a `[dueTime:: …]` |
+| 📅 **Date-only deadlines** | An hour, or Off; plus an early reminder some days before | For deadlines without a time |
+| ☀️ **Morning plan** | A time, or Off | When *Plan today* opens ([section 5](#5-morning-plan--evening-review)) |
+| 🌙 **Evening review** | A time, or Off | When *Review today* opens |
+| **Remind again** | Every N minutes / every hour, or Off | After the plan or review is closed with something left, how often to remind you again |
+
+Reminder times use the clock picker: drag the hand to the hour, then to the minute, or type the time (`21:07`, `930`).
 
 > The first time you choose system notifications, your OS asks for permission. **Allow** it, or no notifications arrive.
-> Done (`[x]`) and cancelled (`[-]`) tasks are never reminded.
+> Done (`[x]`) and cancelled (`[-]`) tasks are never reminded, except that a done task's deadline still checks in with ✅.
 
-### 📱 View/Display
+### View/Display
 
 | Setting | What it does | Suggested value |
 | --- | --- | --- |
 | **Hide Inline Metadata Fields** | Hides bracketed fields such as `[gcalId:: …]` in the planner, Reading view and Live Preview (your files keep them) | On |
 | **Show shortcut button in header** | Shows the shortcuts (?) button in the header. `?` and `h` work either way | Your choice |
-| **Swipe to change dates** | Phones: swipe left / right inside the planner to change the date (or Board column). Off leaves every swipe to Obsidian and shows ‹ › buttons in the header | On |
+| **Sideways swipe** | **Change dates**: a one-finger sideways swipe in the planner goes to the next or previous day, week or month. **Obsidian default**: the swipe opens Obsidian's sidebars, as everywhere else in Obsidian | Change dates |
+| **Touch layout** | **Automatic** (bigger buttons when you touch the screen, regular when you use the mouse), **Always touch** or **Always mouse**. Phones keep their own layout | Automatic |
 | **Haptic Feedback** | Short vibrations on mobile when completing, switching tabs or dragging | On |
 
 ---
@@ -314,62 +360,83 @@ Dayloom's side drawer collects the tasks you haven't scheduled yet, shows today'
 
 ### Opening and closing the drawer
 
-- Available in the **Dayloom** view on **desktop and tablets**, in every tab (Day, N-day, Week, Month, Board, List).
-- Open / close: press `s`, click the **panel icon** at the end of the header, or run `Toggle Side Drawer`. The drawer's own close button sits at its top right.
+- Available in the **Dayloom** view on **desktop and tablets**, in every view (Daily, N-day, Week, Monthly, Board, List).
+- Open / close: press `s`, click the **panel icon** at the end of the header, or run `Toggle Side Drawer`.
+- **Resize** it by dragging its left edge; double-click the edge to reset the width.
 - **Narrow panes** (900px or less, e.g. a split screen or a portrait tablet): the drawer floats over the planner as a card instead of squeezing the views. A click outside closes it; you can still drop tasks into it.
-- **Phones and Dayloom Compact** have no side drawer: the same Tasks and Stats panels are in the bottom bar's **More** sheet (see [section 6](#6-touch-phones-tablets--touchscreen-laptops)).
+- **Phones and Dayloom Compact** have no side drawer: the same Tasks and Stats panels are in the **More** sheet (see [section 7](#7-touch-phones-tablets--touchscreen-laptops)). **Dayloom Calendar** shows them too, below its month grid, when the sidebar is tall enough.
 
 ### Layout
 
 ```
-┌ October 2026 ▾        ‹ Today ›    ⨯ ┐  ← mini calendar (on the Board: today's date)
-│ Su  Mo  Tu  We  Th  Fr  Sa            │
-│ ...  6 weeks, dots under busy days ...│
-│ [ ☑ Tasks 8 │ ◔ Stats 62% ]           │  ← mode switcher
-├───────────────────────────────────────┤
-│ [+ Add an undated task (🔺 ⏫ …)]      │  ← quick capture
-│ ▾ 📅 Today's Tasks      (4)            │  ← 🎯 Focus cards on top
-│ ▾ 🚨 Overdue Tasks      (3) [Roll to today] │
-│ ▾ 📂 Undated Tasks      (5)            │
-└───────────────────────────────────────┘
+┌ October 2026          ‹ Today ›       ┐  ← mini calendar (on the Board: today's date)
+│ Wk Su  Mo  Tu  We  Th  Fr  Sa          │
+│ ...  dots under busy days  ...         │
+│ [ ☑ Tasks 8 │ ◔ Stats ]                │  ← panel switcher
+├────────────────────────────────────────┤
+│ [+ Add a task: "Report fri 3pm 1h"]    │  ← quick capture
+│ 🚨 Overdue Tasks (3) [Fit all][Roll…]  │
+│ 📅 Today's Tasks (4)  2h 30m free [Review] │  ← 🎯 Focus cards on top
+│ ⌛ Deadlines (2)                        │
+│ 📂 Unscheduled Tasks (5)               │
+└────────────────────────────────────────┘
 ```
 
 ### Mini calendar
 
-- **Click a day** to show it in the planner. The days currently on screen are highlighted as a band; today is a filled circle.
-- **Ctrl/Cmd+click** a day to open its daily note.
-- **Dots** under a day: orange = open tasks, glowing red = a 🔺 Highest task, green = everything done, blue = calendar events.
-- **‹ ›** or the **mouse wheel** page through months; **Today** jumps back.
+- **Click a day** to show it in the planner. The days on screen are highlighted as a band; today is a filled circle.
+- **Ctrl/Cmd+click** a day to open its daily note. Days and weeks that have a daily or weekly note are underlined.
+- **Dots** under a day show open tasks, a 🔺 Highest task, everything done, and one dot per calendar in its colour.
+- **‹ ›**, the **mouse wheel** or a **two-finger trackpad scroll** page through months; **Today** jumps back.
 - **Click the month name** to fold the calendar to a single week (‹ › then step by week). Dayloom remembers this.
 - **Drop a task on a day** to move it to that date (its time is kept).
-- In **Board** view the mini calendar is replaced by today's date, so the task lists get the full height.
+- In **Board** view the mini calendar is replaced by today's date, so the panels get the full height.
 
-### Tasks mode
+### Tasks panel
 
-- **📅 Today's Tasks**: everything dated today, timed or not, open tasks first, then by time. Done tasks stay (greyed) so a checkbox can be undone in place; ↗ opens a task in its note. **Drop a task here** to move it to today.
-- **🎯 Focus** (at the top of Today's Tasks): today's open **🔺 Highest** tasks as highlighted cards with a FOCUS pill. **Drop any task on the Focus slot** to make it a focus task: it moves to today and becomes 🔺 Highest (an undated task gets `📅` today as its due date). With no focus task, the slot appears while you drag.
-- **🚨 Overdue Tasks**: unfinished tasks dated before today, sorted by priority → oldest date → title, with the missed date in red.
-- **📂 Undated Tasks**: tasks without a date (the same list as the Board's *Undated* column), sorted by priority → title.
-- Empty sections **fold automatically** and unfold when tasks arrive; click a header to fold it yourself.
-- **🔺 Highest** cards have a red edge and glow, **⏫ High** cards an amber one; done cards turn grey.
+- **🚨 Overdue Tasks** (at the top): unfinished tasks dated before today, sorted by priority → oldest date → title, with a red bar on the left of each card. See [⑥ Triage overdue tasks](#-triage-overdue-tasks).
+- **📅 Today's Tasks**: everything on the day shown, timed or not, open tasks first, then by time. Done tasks stay (greyed) so a checkbox can be undone in place; ↗ opens a task in its note. The header shows **how much free time is left today** and a **Review** button ([section 5](#5-morning-plan--evening-review)). **Drop a task here** to move it to that day.
+- **🎯 Focus** (at the top of Today's Tasks): today's open **🔺 Highest** tasks as highlighted cards. **Drop any task on the Focus slot** to make it a focus task: it moves to today and becomes 🔺 Highest. With no focus task, the slot appears while you drag.
+- **⌛ Deadlines**: open tasks with a 📅 due date within the **Deadline Look-ahead**, with a countdown (`D-3 · 09:00`, `in 2h 15m`, `missed`). A task scheduled to end after its deadline gets a ⚠ and is always listed.
+- **📂 Unscheduled Tasks**: tasks without a scheduled date (deadline-only tasks included), sorted by priority → title.
+- Sections show the total of their tasks' ⏱ estimates. Empty sections hide; click a header to fold one yourself.
 
-### Stats mode
+### Stats panel
 
-A summary of **the day the planner is showing** (pick another day in the mini calendar):
+Stats cover **the range on screen**: the day in Daily, the shown days in N-day, the week in Week, the month in Monthly.
 
 - A **progress ring**: time completed vs. time planned (timed tasks, cancelled ones excluded). With no timed tasks, it shows tasks done vs. total.
-- **Planned / Completed / Remaining** time.
-- **Tasks done**, **focus tasks done**, **calendar event time**, and a **per-priority** breakdown.
-- A short encouraging note.
+- **Planned / Completed / Remaining** time, **tasks done**, **focus tasks done**, **calendar event time**, and a **per-priority** breakdown.
+- For several days: a **bar per day** against your working hours, with a warning on overloaded days.
 
-Search doesn't change Stats: they always cover the whole day.
+On the **Board**, the Stats panel becomes the **Board overview**:
 
-### ① Quick capture
+- The Board mode on screen (Scheduled, Priority or Deadline) as a **donut** of its columns' shares, coloured by meaning: overdue / missed red, today orange, tomorrow / next 7 days yellow, later blue, completed green, no date grey; priorities in their badge colours. The total is in the middle.
+- **Hover a slice** (or a column below it) to see its percentage, name and count (`964 / 1734`).
+- Below the donut, **every Board mode** lists its columns with their count and percentage. Click one to scroll the Board to that column (switching mode if needed).
+- Columns you have **folded on the Board** are left out of the donut and the percentages. The donut animates when the numbers change.
+
+Search doesn't change Stats: they always cover the whole range.
+
+### ① Quick capture (smart quick-add)
 
 1. Type a task in the box at the top of the drawer and press `Enter`.
-2. It is added to the **Default Task File Path** note as an undated task, with a "Task created in …" notice.
-3. Add a priority emoji to set its priority, e.g. `⏫ Draft the proposal`.
-4. Works with IME input (Korean, Japanese, Chinese): one `Enter` saves it.
+2. Dayloom reads plain English or Korean words for the **date, time, length, deadline and priority**, and shows a preview of what it recognised:
+
+   | Type | Examples |
+   | --- | --- |
+   | Date | `today`, `tomorrow`, `fri`, `next fri`, `in 3 days`, `10/23`, `oct 23`, `2026-10-23`, `내일`, `금요일` |
+   | Time | `3pm`, `15:00`, `at 9am`, `noon`, `3-4pm`, `오후 3시` |
+   | Length | `1h`, `30m`, `1h30m`, `for 2 hours`, `1시간 반` |
+   | Priority | 🔺 ⏫ 🔼 🔽 ⏬, `!highest`, `!high`, `!medium`, `!low`, `!lowest`, `!urgent` |
+   | Deadline | `due fri`, `by friday 5pm`, `due 17:00`, `금요일까지` |
+
+   For example, `Report fri 3pm 1h !high` becomes a ⏫ task on Friday from 15:00 to 16:00.
+3. Text in `"double quotes"` is kept as typed. A length without a time becomes a ⏱ estimate.
+4. A task with no date is saved to the **Default Task File Path** note as an unscheduled task.
+5. Works with IME input (Korean, Japanese, Chinese): one `Enter` saves it.
+
+The same smart reading works when you double-click the timeline to create a task, and in a new task's description.
 
 ### ② Set a priority
 
@@ -380,43 +447,50 @@ Pick from 🔺 Highest, ⏫ High, 🔼 Medium, ○ Normal, 🔽 Low and ⏬ Lowe
 
 | Drop on | Result |
 | --- | --- |
-| **A time slot** (Day / N-day / Week) | That date and time (15-minute steps). Length: **Default Task Duration** |
-| **A day in Month or the mini calendar** | Date only (time kept; untimed tasks stay all-day) |
+| **A time slot** (Daily / N-day / Week) | That date and time (15-minute steps). Length: its ⏱ estimate, else the **Default Task Duration** |
+| **An All day row** | That day, without a time |
+| **A day in Monthly or the mini calendar** | Date only (time kept; untimed tasks stay all-day) |
 | **A day header in Week / N-day** | **Fit It In**: the first free slot of that day |
-| **A Board column** | Kanban: that column's date (or done); Priority: that priority |
-| **📅 Today's Tasks** | Today (time kept) |
+| **A Board column** | Scheduled: that column's date (or done); Priority: that priority; Deadline: no deadline, today, or done |
+| **📅 Today's Tasks** | That day (time kept) |
 | **🎯 Focus** | Today + 🔺 Highest |
 | **The rest of the drawer** | Unscheduled (see ⑤) |
 
-- While dragging, a dashed preview with the time (e.g. `14:30`) shows where a timed drop will land; anywhere else a small chip with the task's title follows your pointer, and the day, column or drawer section under it lights up.
+- While dragging, a preview shows the whole time range a timed drop will land on; anywhere else a small chip with the task's title follows your pointer, and the day, column or drawer section under it lights up.
 - Press `j` / `k` while dragging to move to the next / previous day (or week) without dropping.
-- Press a view key (`d`, `x`, `w`, `m`, `b`, `l`) while dragging to carry the task into another view: for example, pick a block up in Day, press `m`, and drop it on a day in Month.
+- Press a view key (`d`, `x`, `w`, `m`, `b`, `l`) while dragging to carry the task into another view: for example, pick a block up in Daily, press `m`, and drop it on a day in Monthly.
 - Press `Esc` while dragging to cancel.
-- Every change shows a notice with an **Undo** button.
+- Moves show at once and save in the background (a failed save puts the task back). Every change shows a notice with an **Undo** button.
 
 ### ④ Schedule several tasks back to back
 
 1. **Ctrl/Cmd+click** drawer cards, or **drag a box** over empty space in the task list, to select several.
 2. Drag any selected card onto a timeline.
-3. They are placed **back to back** from the drop time, in drawer order. Each keeps its own length, or gets the Default Task Duration.
+3. They are placed **back to back** from the drop time, in drawer order. Each keeps its own length or estimate, or gets the Default Task Duration.
 4. Tasks that would start after midnight stay where they were. One Undo reverts the whole drop.
 
 `Esc` clears the drawer selection.
 
 ### ⑤ Unschedule
 
-Drag a timeline block, an all-day task, a Month task or a Board card **into the drawer** and its date and time are removed: it goes back to Undated.
+Drag a timeline block, an all-day task, a Monthly item or a Board card **into the drawer** and its scheduled date and time are removed: it goes back to Unscheduled.
 
-- The time, `⏳` scheduled date and `📅` due date are all removed.
+- The time and the `⏳` scheduled date are removed; a `📅` deadline stays.
 - **Tasks inside a daily note** keep their date, because it comes from the file name (a notice explains this).
 - Google events dragged into the drawer stay in the calendar.
-- To prevent accidents, Overdue and Focus cards are only unscheduled when dropped **on the Undated section.**
+- To prevent accidents, Overdue and Focus cards are only unscheduled when dropped **on the Unscheduled section.**
 
 ### ⑥ Triage overdue tasks
 
-- Hover an Overdue card for its buttons (on touch screens they are always shown):
-  `Today` · `Tmrw` (tomorrow) · `+1 wk` · `Undate` (remove the date). Only the date changes; the time is kept.
-- **Roll to today** in the section header moves every overdue task to today, with a single Undo.
+Each overdue card has three buttons (on touch screens they are always shown):
+
+- **Fit**: the first free slot in the next 14 days, before its deadline if it has one.
+- **Move**: a menu of dates (set which ones in Settings → Timeline → **Overdue "Move" menu**), or **Pick a date…**
+- **Unschedule**: remove the date.
+
+The section header has **Fit all** (every overdue task into free time, one after another) and **Roll to today** (every overdue task to today).
+
+Moving an overdue task **keeps its history**: the old line is marked cancelled and a new copy with the new date is added right below it (its Google event moves along). Every action has one Undo.
 
 ### ⑦ Keyboard on drawer cards
 
@@ -428,64 +502,113 @@ Press `Tab` to focus a card, then:
 | `f` | **Fit It In**: the first free slot within the next 14 days |
 | `p` | Set the priority |
 
-Fit It In treats **Timeline Start / End Hour** as working hours, only looks after the current time for today, and avoids existing tasks and Google events. If nothing fits, you get a "No free … slot" notice.
+Fit It In treats **Timeline Start / End Hour** as working hours, only looks after the current time for today, stays before a task's deadline, and avoids existing tasks, Google events and subscribed calendar events. If nothing fits, you get a "No free … slot" notice.
 
 ### A suggested daily routine ☀️
 
-1. Open Dayloom in the morning and press `s` for the drawer.
-2. Clear **Overdue** with `Roll to today`, `Tmrw` or `Undate`.
-3. Pick today's most important task or two and drop them on **🎯 Focus**.
-4. Throw anything that comes to mind into **quick capture**.
-5. Select today's tasks in **Undated** and drop them on the timeline: they line up back to back.
-6. Drag a block's bottom bar to fit the time you expect it to take, and check **Stats** at the end of the day.
+1. In the morning, **Plan today** opens: send yesterday's leftovers to today, tomorrow or back to Unscheduled.
+2. Pick today's most important task or two and drop them on **🎯 Focus**.
+3. Throw anything that comes to mind into **quick capture**: `Call the bank tomorrow 10am`.
+4. Select today's tasks in **Unscheduled** and drop them on the timeline: they line up back to back. Or press **Fit all**.
+5. Drag a block's bottom edge to fit the time you expect it to take.
+6. In the evening, **Review today** shows your stats and what is still open, and reminds you to write your daily note.
 
 ---
 
-## 5. Views, search, selection & shortcuts
+## 5. Morning plan & evening review
+
+Two popups that bookend your day. Each opens by itself once a day at the time you set (Settings → Notifications), or any time from its command.
+
+### ☀️ Plan today (`Plan Today`)
+
+Opens at the **Morning plan** time, or when Obsidian is first opened after it.
+
+1. **Left over**: the tasks still open from earlier days. Choose **Today**, **Unschedule**, **Done** or **Cancelled** for each, or for all at once with **All:**.
+2. **Today**: today's tasks and calendar events in time order, with the free time left.
+3. If today's daily note doesn't exist yet, a **Create it** button makes it.
+4. Click **Apply**: nothing changes before that, and one Undo reverts everything.
+
+### 🌙 Review today (`Review Today`, or the **Review** button on Today's Tasks)
+
+Opens at the **Evening review** time, every evening, also when nothing is left.
+
+1. **Still open**: choose **Keep**, **Tomorrow**, **Unschedule**, **Done** or **Cancelled** for each unfinished task (or all at once).
+2. **Today's stats**, as in the Stats panel: ring, planned and completed time, tasks, focus, priorities.
+3. A reminder when today's daily note isn't written yet (or exists but is empty), with a **Write it** button.
+4. **Apply** to make the changes, with one Undo.
+
+### Later and Done for today
+
+When it is the prompt's time, the popup also has **Later** (in 10 minutes, 30 minutes or 1 hour) and **Done for today**.
+If you close it with something left (morning: leftover tasks; evening: open tasks or an unwritten daily note), a reminder comes back at the **Remind again** interval, with buttons to open the popup or stop for today.
+
+The popups arrive with their chime (Settings → Notifications → **Reminder Sound**), or as a system notification when Obsidian is not in front. Each device keeps its own state.
+
+---
+
+## 6. Views, search, selection & shortcuts
 
 ### Views
 
 | View (tab) | Key | Highlights |
 | --- | --- | --- |
-| **Day** | `d` | One day. Current-time line, a live "in progress" bar for the running task, pinned "All Day" row |
+| **Daily** | `d` | One day. Current-time line, a live "in progress" bar for the running task, pinned "All day" row |
 | **N-day** | `x` | Several days side by side (2–14; pick the number right in the tab) |
-| **Week** | `w` | One week. **Click a day header** to open that day in Day view |
-| **Month** | `m` | A month grid. **Click a date** (or a cell's empty space) to open that day in Day view; **click a week number** to open that week in Week view |
-| **Board** | `b` | *Kanban* mode (Undated · Overdue · Today · Tomorrow · Future · Completed) and *Priority* mode (Highest 🔺 … Lowest ⏬, open tasks). `j` / `k` switch between the two |
-| **List** | `l` | The month as an agenda. While searching, every match from every date |
+| **Week** | `w` | One week. **Click a day header** to open that day in Daily |
+| **Monthly** | `m` | A month grid (neighbouring months' days in the first and last rows also show faded calendar events). Each day shows the items that fit and **"+N more"** for the rest: hover or click it to see every item of that day (click one to edit, drag it to another day). **Click a date** to open that day in Daily; **click a week number** to open that week in Week |
+| **Board** | `b` | Three layouts, switched with `j` / `k` or the switch in the header (see below) |
+| **List** | `l` | The month as an agenda, with each event's location, calendar and description shown clearly alongside its time. While searching, every match from every date |
+| **Month / year page** | `y` | The twelve months of the year over the whole pane (‹ › or `j` / `k` for the year). Click the year for its decade, and click the decade title for its **century page** (ten decade cards with theme-coloured vector illustrations and short era notes in all four languages, showing more lines on larger cards). Turn pages with a sideways swipe (finger/pen on touch, two-finger trackpad swipe or `Shift + wheel` on desktop); `t` turns to today's year, decade or century without closing the page. In a big pane each card sums up the month or year: tasks done of planned, scheduled time, overdue, deadlines, and your diary as a small calendar with days written, words and longest streak. Also opens from the month title in Dayloom Calendar or the date in Monthly |
 
-- On the **Board**, dragging cards to another column changes their date (Today → today, Tomorrow → tomorrow, Future → 3 days ahead, Overdue → yesterday, Undated → no date, Completed → done; out of Completed reopens them). In *Priority* mode it changes their priority. Select several cards to move them together. Fold a column with the chevron at its left.
-- Switching views is instant: each view is kept in memory and only redrawn when its data changes.
+#### Board layouts
+
+| Layout | Columns | Dropping a card on a column |
+| --- | --- | --- |
+| **Scheduled** ⏳ | Undated · Overdue · Today · Tomorrow · Future · Completed | Changes its date (Today → today, Tomorrow → tomorrow, Future → 3 days ahead, Overdue → yesterday, Undated → no date, Completed → done; out of Completed reopens it) |
+| **Priority** ⏫ | Highest 🔺 … Lowest ⏬ (open tasks) | Changes its priority |
+| **Deadline** 📅 | No Deadline · Missed · Today · Next 7 Days · Later · Completed | No Deadline, Today and Completed take drops; set an exact later deadline in the task editor |
+
+Select several cards to move them together. Fold a column with the chevron at its left. Columns draw their first cards and the rest as you scroll, so the Board stays fast with thousands of tasks.
+
+- Switching views zooms through the date (a day shrinks into its column or cell, a week into its row); Board and List slide in. Paging dates pushes the old page out as the new one comes in.
+- Each view is kept in memory and only redrawn when its data changes.
+
+### Overlapping items and deadlines
+
+- Items that start together sit side by side; a later item over a running one nests on top of it, indented. A long item keeps its full width.
+- **Deadlines with a time** are a dashed line with a flag in your task colour in Daily, N-day and Week; Monthly and List show them on their day. Missed ones turn red, done ones fade. **Drag a deadline** to another time or day: only its 📅 and time change.
+- A task scheduled to end after its deadline gets a ⚠ in every view, and edits that make it late warn you.
 
 ### Header (desktop and tablets)
 
 ```
-[📅 date]     [ Day | 4-day | Week | Month | Board | List ]     [‹ Today ›] [🔍 🔎 ↻ ? ▣] [+]
+[📅 date]     [ Daily | 4-day | Week | Monthly | Board | List ]     [‹ Today ›] [👁️ 🔍 🔎 ↻ ? ▣] [+]
 ```
 
 | Control | What it does |
 | --- | --- |
-| 📅 Date pill | Open the daily / weekly note (in Day view, the week number opens the weekly note) |
+| 📅 Date pill | Open the daily / weekly note (in Daily, the week number opens the weekly note). In Monthly, it opens the month / year page |
 | View tabs | Switch views. They keep their place as you switch, and move to their own row in narrow panes |
 | ‹ Today › | Previous / today / next (not on the Board, which always shows today) |
-| 🔍 Zoom | Timeline zoom (hour height), in Day / N-day / Week: hover or click to show the slider |
+| 👁️ Calendars | Show or hide individual calendars and your vault **Tasks** per device (on phones / Compact: **More → Calendars**). Click a row to toggle it, **Only** to show just that one, or **Show all** to restore. Hiding Tasks hides them on timelines, Monthly, List and calendar dots while Board and the side drawer keep them; reminders are unaffected |
+| 🔍 Zoom | Timeline zoom (hour height), in Daily / N-day / Week: hover or click to show the slider |
 | 🔎 Search | Search tasks and events (`/`) |
-| ↻ Sync | Sync with Google Calendar (right-click: task sync dialog). Shown when Google Calendar is enabled |
+| ↻ Sync | Sync with Google Calendar and subscribed calendars (right-click: task sync dialog) |
 | ? | Keyboard shortcuts (can be hidden in Settings) |
 | ▣ Panel | Open / close the side drawer |
 | **+** | New task, or a new Google event (*Add Local Task* / *Add Appointment*) |
 
-On the Board, a **Kanban / Priority** switch joins the header.
-The header, menus and dialogs take their colours from your Obsidian theme.
+On the Board, the **Scheduled / Priority / Deadline** switch joins the header.
+The header, menus and dialogs take their colours and glass from your Obsidian theme.
 
 ### 🔍 Search
 
-1. Press `/` or `Ctrl/Cmd+F`, or click the search icon. The header row steps aside and a search field spans its full width.
+1. Press `/` or `Ctrl/Cmd+F`, or click the search icon. A search field spans the header row.
 2. Type: the current view filters as you type. Search looks at task text (including `#tags`), note paths, and event titles, locations, descriptions and calendar names. Every word must match. A counter shows the matches.
 3. Press **Enter** to switch to **List**, which then shows **every match on every date.**
 4. Press **Esc** or click **×** to close search and show everything again.
 
-Undated tasks have no place in List; while searching, matching undated tasks appear in the drawer's Undated section.
+Unscheduled tasks have no place in List; while searching, matching unscheduled tasks appear in the drawer's Unscheduled section.
 
 ### ✅ Selection and deleting
 
@@ -498,9 +621,9 @@ Undated tasks have no place in List; while searching, matching undated tasks app
 | Move several together | Drag any selected item: the others follow (timeline blocks keep their spacing; drawer cards line up back to back) |
 | Delete | Press `Delete` or `Backspace`, or click **Delete** on the "N selected" bar |
 
-- A selection belongs to **one area**: the timeline / Board / Month grid, the all-day row, or the drawer. Selecting in another area starts a new selection.
+- A selection belongs to **one area**: the timeline / Board / Monthly grid, the all-day row, or the drawer. Selecting in another area starts a new selection.
 - **Deleting** asks for confirmation first (`Enter` deletes, `Esc` cancels). Task lines are removed from their notes and selected Google events from their calendars, as are the calendar copies of deleted synced tasks. **One Undo** brings back the whole batch, events included.
-- The task and event edit dialogs also have a **Delete** button (`Delete` / `Backspace` there asks too, never while you type).
+- The task and event edit dialogs also have a **Delete** button.
 
 ### ⌨️ Keyboard shortcuts
 
@@ -508,13 +631,14 @@ Undated tasks have no place in List; while searching, matching undated tasks app
 
 | Key | Action |
 | --- | --- |
-| `j` / `k` | Next / previous day or period (desktop Board: switch Kanban / Priority; compact Board: next / previous column) |
+| `j` / `k` | Next / previous day or period (Board: next / previous layout; compact Board: next / previous column) |
 | `t` | Go to today |
-| `d` / `x` / `w` / `m` / `b` / `l` | Day / N-day / Week / Month / Board / List |
+| `d` / `x` / `w` / `m` / `b` / `l` | Daily / N-day / Week / Monthly / Board / List |
+| `y` | Month / year page |
 | `s` | Open / close the side drawer |
 | `/` or `Ctrl/Cmd+F` | Search tasks and events |
 | `?` or `h` | Show / hide the shortcut list |
-| `F5` or `Ctrl/Cmd+R` | Sync (re-read tasks + refresh Google Calendar) |
+| `F5` or `Ctrl/Cmd+R` | Sync (re-read tasks + refresh calendars) |
 | `Delete` / `Backspace` | Delete the selected items |
 | `Esc` | Cancel a drag, resize or box selection → clear the selection → close the search |
 | `Ctrl/Cmd + Click` | Add / remove an item from the selection |
@@ -526,68 +650,76 @@ Undated tasks have no place in List; while searching, matching undated tasks app
 
 | To | Do this |
 | --- | --- |
-| Edit a task | Click its block → edit dialog |
-| Complete it | Click the checkbox (done ↔ to do; any other status becomes done). Other statuses are set in the edit dialog |
-| See it in its note | Click the block's `↗` |
+| Edit a task | Click its block → the editor grows out of the card |
+| Complete it | Click the checkbox (done ↔ to do; any other status becomes done). Other statuses are set in the editor |
+| See it in its note | Click the block's `↗` (on mobile, tap the task to open its editor and jump to the note from there) |
 | Move it | Drag the block to another time or day (15-minute steps) |
-| Resize it | Drag the **top / bottom bar** of the block |
-| Create a task | **Double-click** an empty time slot → type a title (priority emojis work) → `Enter` (`Esc` cancels). Saved to the Default Task File |
+| Resize it | Drag the **top / bottom edge** of the block |
+| Create a task | **Double-click** an empty time slot → type a title (smart quick-add works here) → `Enter` (`Esc` cancels). Saved to the Default Task File |
 | Create from a menu | **Right-click** an empty slot → `Add Task at HH:MM` / `Add Appointment at HH:MM` (Google) |
+| Set a time | Time fields open a **clock face**: drag the hand to the hour, then to the minute, or click the big numbers to type |
 
 > 🔒 **Done (`[x]`) and cancelled (`[-]`) tasks are locked**: they can't be dragged or resized (you can still click to edit them).
-> Google event blocks show their location and description in grey below the title.
+
+### Notes open where you expect
+
+A note opened from the planner, Dayloom Calendar or a task's ↗ doesn't replace the tab you are in: a note that is already open is focused, a daily or weekly note reuses the tab showing one, and other notes open in a new tab. Missing daily and weekly notes are created from your templates.
 
 ### Status bar
 
-Obsidian's status bar shows the task in progress (`📅 [Progress: …] … remaining` with a progress bar) or the next one (`📅 [Upcoming: …] … until start`).
+Obsidian's status bar shows the task in progress (with a progress bar and the time remaining) or the next one (with the time until it starts).
 
 ---
 
-## 6. Touch: phones, tablets & touchscreen laptops
+## 7. Touch: phones, tablets & touchscreen laptops
 
 ### Long-press to drag (every touch screen)
 
 On a touch screen a quick swipe always scrolls, so picking a task up takes a **long-press** (about 0.3 s):
 
 1. **Hold** a block or card until it lifts (with a short vibration where supported).
-2. **Drag** it with the same finger: everything a mouse drag can do works, including the drawer, Month days and Board columns.
-3. Lift your finger to drop it. Lifting without moving puts it back.
+2. **Drag** it with the same finger: everything a mouse drag can do works, including the drawer, Monthly days and Board columns.
+3. Lift your finger to drop it. Lifting without moving puts it back; it never opens the editor (a quick tap does).
 
 On timeline blocks, the long-press also shows the block's **resize bars**: drag the top or bottom bar to change its times. While the bars show, a finger on the block's body drags it straight away. Tap elsewhere to end this mode.
 
-While one finger holds a task, you can **tap a view tab, a date arrow or a day pill with another finger** to carry the task to another view or date.
+### Two fingers
+
+- **Pinch** in Daily, N-day and Week to make the hours taller or shorter. The time between your fingers stays in place; moving both fingers scrolls.
+- **While one finger holds a card**, slide a second finger sideways to go to the next or previous day, week or month (the card comes along), or up and down to scroll the timeline under it.
+- You can also **tap a view tab, a date arrow or a day pill with another finger** to carry the held task to another view or date.
 
 ### Touchscreen laptops
 
 Dayloom tells your finger from your mouse or touchpad:
 
-- **Finger**: long-press to drag, as above; swipes scroll.
-- **Mouse / touchpad / pen**: instant drag, as on any desktop. The resize bars show when the mouse hovers over a block.
+- **Finger**: long-press to drag, as above; swipes scroll. With **Touch layout: Automatic**, buttons get bigger as soon as you touch the screen.
+- **Mouse / touchpad / pen**: instant drag, as on any desktop; the regular layout comes back.
 
 ### Phones (and Dayloom Compact)
 
-- **Bottom bar**: **Daily · List · Monthly · Board**, plus **More**. (Week and N-day open in the main Dayloom view.)
+- **Top row**: **Daily · Monthly · Board · More**. The first tab holds **Daily, 2-day, 3-day and List**: tap it again for a small switcher. Your last choice is remembered. (Week and N-day up to 14 days open in the main Dayloom view.)
 - **Header**: the date, **‹ Today ›** and **+**.
-- **Date strip**: in Daily and List, the week's days as pills under the header: tap one to show that day.
-- **Swipe** left / right to change the date (on the Board, the column). Swipes starting at the very edge of the screen still open Obsidian's sidebars. Turn swipes off in Settings → View/Display.
+- **Date strip**: in the Daily tab (and 2-day / 3-day), a 7-day strip centered around the days on screen: tap one to show that day. Paging 2-day or 3-day slides by one column so visible cards stay in place, and the hour column stays still while swiping.
+- **Swipe** left / right to change the date (on the Board, the column). Swipes starting at the very edge of the screen still open Obsidian's sidebars. Set **Sideways swipe** to *Obsidian default* in Settings → View/Display to give the swipe back to Obsidian.
 - **List** shows one day as an agenda: times on the left, colour rails, each item's length and note, and a summary of tasks done.
-- **Monthly** cells show as many items as fit, then `+N`. Tap a day to open it in Daily.
+- **Monthly** cells show as many items as fit, then `+N`. Tap a day to open it in your last-picked day view.
 - **Board** shows one column at a time; pick it in the strip above the board, or swipe.
-- **More** opens a sheet with **Search**, **Sync** (long-press for the task sync options), the **timeline zoom** slider, and the drawer's **Tasks** and **Stats** panels (Today's Tasks, Focus, Overdue, Undated). Tap outside, drag it down or press `Esc` to close it.
-- **Double-tap** an empty time slot to create a task.
+- **More** drops down from under the top row with **Search**, **Sync** (long-press for the task sync options), **Calendars**, the **timeline zoom** slider, and the drawer's **Tasks** and **Stats** panels. Your theme's background shows through it. Tap outside, drag its grabber up or press `Esc` to close it.
+- **Double-tap** an empty time slot to create a task. On mobile, inline `↗` buttons on task cards are hidden to prevent accidental taps—tap a task to open its editor and jump to the note from there.
 
 ### Tablets
 
-Tablets get the full desktop layout, side drawer included, with long-press dragging. A trackpad, mouse or Apple Pencil drags instantly, as on desktop.
+Tablets get the full desktop layout, side drawer included, with long-press dragging and bigger touch targets. A trackpad, mouse or Apple Pencil works like a mouse: drag on empty space to select, drag a card to move it.
 
 ---
 
-## 7. Task syntax & inline code blocks
+## 8. Task syntax & inline code blocks
 
 ### Basic format
 
 ```markdown
-- [ ] Task title ⏰09:00-10:30 ⏫ 🔁 every week ⏳ 2026-10-07 📅 2026-10-10
+- [ ] Task title ⏰09:00-10:30 ⏫ ⏱ 1h 🔁 every week ⏳ 2026-10-07 📅 2026-10-10 [dueTime:: 17:00]
 ```
 
 | Part | Syntax | Meaning |
@@ -595,8 +727,10 @@ Tablets get the full desktop layout, side drawer included, with long-press dragg
 | Status | `[ ]` `[/]` `[x]` `[-]` | To do / in progress / done / cancelled |
 | Time | `⏰09:00-10:30` | Start–end. Without an end (`⏰09:00`) it shows as 30 minutes |
 | Priority | 🔺 ⏫ 🔼 🔽 ⏬ | Highest / high / medium / low / lowest (none = normal) |
+| Estimate | `⏱ 30m`, `⏱ 1h30m`, `⏱ 1.5h` (or `[estimate:: 30m]`) | How long it should take: the block's length when dropped on the timeline |
 | Scheduled | `⏳ YYYY-MM-DD` | The date Dayloom writes when it schedules a task |
-| Due | `📅 YYYY-MM-DD` | Used when there is no scheduled date |
+| Due | `📅 YYYY-MM-DD` | The deadline (date only, as in Obsidian Tasks) |
+| Due time | `[dueTime:: HH:mm]` | The deadline's time (set from the box beside Due Date in the editor) |
 | Start | `🛫 YYYY-MM-DD` | Obsidian Tasks compatibility |
 | Done / cancelled | `✅ YYYY-MM-DD` / `❌ YYYY-MM-DD` | Added automatically when you complete or cancel a task |
 | Recurrence | `🔁 every day`, … | Completing it creates the next occurrence on a new line |
@@ -616,6 +750,7 @@ These are recognised as times too:
 
 `⏳ scheduled` → `📅 due` → **the date in the note's file name** (daily notes).
 For example, `- [ ] Workout ⏰07:00-08:00` written in `Daily/2026-10-07.md` becomes a 07:00 block on October 7.
+A task with only a `📅` deadline is not shown as an all-day item; it waits in Unscheduled and Deadlines. Scheduling it adds a `⏳` and keeps the deadline.
 
 #### Recurrence rules
 
@@ -642,8 +777,8 @@ height: 500px
 | `hourHeight` | number | Hour height for this block only |
 | `hours` | `8-18`, `08:00-18:00`, … | Hours shown on this block's Daily, N-day and Weekly timeline (and used by Fit It In here). Overrides **Timeline Start Hour / End Hour**; a time like `17:30` rounds out to the full hour |
 | `showFilters` | `true` | Start with the filter panel open |
-| `days` | `2` – `14` | Days in this block's N-day view. Picking a number in the block's N-day tab saves it here; the planner view keeps its own |
-| `boardType` | `kanban` · `priority` | Which Board this block shows. The Kanban / Priority switch saves it for you |
+| `days` | `2` – `14` | Days in this block's N-day view. Picking a number in the block's N-day tab saves it here |
+| `boardType` | `scheduled` (or `kanban`) · `priority` · `deadline` | Which Board layout this block shows. The layout switch saves it for you |
 | `collapsedColumns` | `[undated, completed]` | Board columns to keep folded |
 | `filters` | (written by the filter panel) | See filters below |
 
@@ -698,12 +833,12 @@ filters:
 
 ---
 
-## 8. FAQ & troubleshooting
+## 9. FAQ & troubleshooting
 
 ### Q1. My tasks don't show up in the planner.
 
 - Check that the line starts with `- [ ] ` (`*` bullets and numbered lists are not recognised).
-- The timeline only shows tasks **with a date.** Undated tasks are in the drawer's **Undated** section and the Board's **Undated** column.
+- The timeline only shows tasks **with a scheduled date.** Others are in the drawer's **Unscheduled** section and the Board's **Undated** column; deadline-only tasks are also under **Deadlines**.
 - Check that the note isn't excluded under Settings → General → **Excluded Files & Folders**.
 - Conflict copies made by sync tools (file names containing `.sync-conflict-`) are deliberately ignored.
 - Is a search active? Press `Esc` to clear it.
@@ -717,78 +852,98 @@ That's intentional: to keep typing smooth, Dayloom re-reads a note and redraws t
 
 The refresh token has expired or been revoked.
 
-- While the consent screen is in **Testing**, tokens **expire after 7 days.** Publish the app **to production**, then get a new token as in [Step 5](#step-5-get-a-refresh-token-oauth-20-playground).
+- On desktop, click **Sign in again** on the notice, or **Sign in with Google** in Settings → Google Calendar.
+- While the consent screen is in **Testing**, tokens **expire after 7 days.** Publish the app **to production**, then sign in again (or get a new token as in [Step 5](#step-5-sign-in-or-get-a-refresh-token-manually)).
 - Changing your Google password, or removing the app's access in your Google account's security settings, also revokes it.
 
-### Q4. I get "unauthorized_client" or "invalid_client".
+### Q4. I get "unauthorized_client" or "invalid_client" (or another token error).
+
+Dayloom shows Google's own error reason in the notice.
 
 - Make sure the client ID and secret were copied completely.
-- The refresh token must come from **the same client ID and secret.** A token issued in the Playground without *Use your own OAuth credentials* won't work.
+- If using **Sign in with Google** with a Web application client, make sure `http://127.0.0.1:42813` is listed under **Authorized redirect URIs**.
+- If pasting a token manually from the Playground, it must come from **the same client ID and secret** (*Use your own OAuth credentials*).
 
 ### Q5. Google events are missing, or only some appear.
 
-- Check that the calendar is listed and **ticked** under Settings → ☁️ Google Calendar → **Google Calendars 📅**.
-- Events in the **Task Sync Google Calendar** are not shown as events (to avoid duplicates). Don't pick a calendar with meetings as the sync calendar.
-- Click the sync button or press `F5` to refresh.
+- Check that the calendar is listed and **ticked** under Settings → Google Calendar → **Google Calendars 📅**.
+- Check the header **Calendars** switcher (or **More → Calendars** on mobile) in case that calendar was hidden on this device.
+- Events in the calendar marked **Task sync** are not shown as events (to avoid duplicates). Don't mark a calendar with meetings as **Task sync**.
+- Click the Sync button or press `F5` to refresh.
 
-### Q6. I changed a time in my note, but Google Calendar didn't update.
+### Q6. A subscribed (.ics) calendar doesn't load.
 
-Edits typed directly into notes aren't sent automatically. Press **sync** (or `F5`) once.
+- Check that the link is the calendar's **.ics / webcal** export link, not the address of its web page.
+- Press **Refresh now** in Settings → Google Calendar → **Subscribed calendars (.ics)**. A notice names any calendar that couldn't be loaded.
+- Subscribed calendars are read-only: edit their events in the app they come from.
+
+### Q7. I changed a time in my note, but Google Calendar didn't update.
+
+Edits typed directly into notes aren't sent automatically. Press **Sync** (or `F5`) once, or wait for the next sync after startup.
 Tasks dragged or edited inside Dayloom are sent right away.
 
-### Q7. `[gcalId:: …]` at the end of my tasks looks messy.
+### Q8. `[gcalId:: …]` at the end of my tasks looks messy.
 
-It links the task to its event, so don't delete it. Turn on Settings → 📱 View/Display → **Hide Inline Metadata Fields** to hide it on screen only.
+It links the task to its event, so don't delete it. Turn on Settings → View/Display → **Hide Inline Metadata Fields** to hide it on screen only.
 
-### Q8. I don't get reminders.
+### Q9. I don't get reminders.
 
-- Check that Settings → 🔔 Notifications → **Reminder Type** isn't `Off`.
-- The task needs **today's date** and a **start time (`⏰HH:mm`)**.
+- Check that Settings → Notifications → **Reminder Type** isn't `Off`.
+- A start reminder needs **today's date** and a **start time (`⏰HH:mm`)**. All-day tasks and deadlines have their own reminder settings below.
 - System notifications need your OS's permission. If you denied it, allow Obsidian's notifications in your OS settings (without permission, Dayloom shows in-app notices instead).
-- If you hear no chime, try the 🔊 test button. On phones, you may need to tap the screen once before sound is allowed.
+- If you hear no chime, check that the occasion's sound isn't **No sound**, and try the 🔊 button. On phones, you may need to tap the screen once before sound is allowed.
 
-### Q9. Shortcuts don't work.
+### Q10. The morning plan or evening review opens when I don't want it.
+
+Set **Morning plan** or **Evening review** to Off in Settings → Notifications, or press **Done for today** in the popup. Set **Remind again** to Off to stop the follow-up reminders.
+
+### Q11. Shortcuts don't work.
 
 - Click the Dayloom view once to make it the **active view.**
 - While the cursor is in a text field (quick capture, search, the editor…), keys type text instead. That's intentional.
 - Pressing `?` again closes the open shortcut list.
 
-### Q10. A block won't move.
+### Q12. A block won't move.
 
 - Done and cancelled tasks are locked. Uncheck one to move it again.
 - On touch screens, **long-press** a block to pick it up (a quick swipe scrolls instead).
 
-### Q11. I can't see the side drawer.
+### Q13. I can't see the side drawer.
 
 The drawer is part of the **Dayloom view on desktop and tablets**. Press `s`, or click the panel icon in the header.
-On phones and in Dayloom Compact, its panels are under **More** in the bottom bar.
+On phones and in Dayloom Compact, its panels are under **More**.
 
-### Q12. The drawer covers part of my timeline.
+### Q14. The drawer covers part of my timeline.
 
-On a planner 900px wide or less, the drawer floats over the views instead of squeezing them. Click outside it (or press `s`) to close it, or widen the window to dock it beside the views.
+On a planner 900px wide or less, the drawer floats over the views instead of squeezing them. Click outside it (or press `s`) to close it, or widen the window to dock it beside the views. You can also make it narrower by dragging its left edge.
 
-### Q13. A task from quick capture doesn't appear under Undated.
+### Q15. A task from quick capture doesn't appear under Unscheduled.
 
-If the **Default Task File Path** note has a date in its name (e.g. `2026-10-07.md`), its tasks get that date. Use a name without a date (e.g. `Inbox.md`).
+- If you typed a date or time word (`tomorrow`, `3pm`…), smart quick-add scheduled it: look on that day. Put words in `"double quotes"` to keep them as text.
+- If the **Default Task File Path** note has a date in its name (e.g. `2026-10-07.md`), its tasks get that date. Use a name without a date (e.g. `Inbox.md`).
 
-### Q14. I moved or deleted something by mistake. Can I undo it?
+### Q16. Moving an overdue task left a cancelled copy behind.
+
+That's intentional: the old line is kept as cancelled so your notes show when it was first planned, and the new copy below it carries the new date. **Undo** removes the copy and restores the original.
+
+### Q17. I moved or deleted something by mistake. Can I undo it?
 
 Yes. Every change shows an **Undo** button in a notice for a few seconds. Moving or deleting several items at once is undone in one step, and deleted Google Calendar events come back as the same event.
 
-### Q15. Where are my Google credentials stored? Is it safe?
+### Q18. Where are my Google credentials stored? Is it safe?
 
-The client secret and refresh token are stored in your vault at `.obsidian/plugins/obsidian-day-planner-pro/data.json`. Short-lived access tokens are never written to disk. A cache of fetched events is kept in each device's local storage (not in the vault, so sync tools never carry it).
-If you publish your vault (e.g. a public GitHub repository), make sure to exclude those files.
+The client secret and refresh token are stored in your vault at `.obsidian/plugins/obsidian-day-planner-pro/data.json`. Short-lived access tokens are never written to disk. Fetched Google events and subscribed calendars are cached in each device's local storage (not in the vault, so sync tools never carry them).
+If you publish your vault (e.g. a public GitHub repository), make sure to exclude `data.json`.
 To cut off access, remove the app under your Google account → Security → **Third-party apps & services**.
 
-### Q16. I sync my vault with Syncthing (or similar). Anything to know?
+### Q19. I sync my vault with Syncthing (or similar). Anything to know?
 
-Dayloom only rewrites `data.json` when a setting actually changes, adopts a `data.json` that arrived from another device, and ignores `.sync-conflict-` copies of notes. If `data.json` is unreadable (caught mid-sync), Dayloom runs on defaults without overwriting it.
+Dayloom only rewrites `data.json` when a setting actually changes, adopts a `data.json` that arrived from another device, and ignores `.sync-conflict-` copies of notes. If `data.json` is unreadable (caught mid-sync), Dayloom runs on defaults without overwriting it. The morning plan and evening review keep their state per device.
 
-### Q17. Dayloom shows the wrong language, or the wrong colours.
+### Q20. Dayloom shows the wrong language, or the wrong colours.
 
 - Language: Settings → General → **Language / 언어**. `Auto` follows Obsidian's own language setting; pick a language to override it.
-- Colours follow your Obsidian theme. Task blocks use **Local Task Color**, and each Google calendar its own colour (Settings → ☁️ Google Calendar).
+- Colours follow your Obsidian theme, including its background image and glass. Task blocks use the **Task sync** calendar's colour (or **Local Task Color** when no calendar is marked **Task sync**), and each calendar its own colour (Settings → Google Calendar).
 
 ---
 
