@@ -3955,12 +3955,32 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     box-sizing: border-box; /* height: 100% includes the padding */
     --dp-toolbar-space: calc(var(--mobile-navbar-height, 48px) + env(safe-area-inset-bottom, 6px));
     --dp-phone-nav-height: 48px;
-    --dp-menu-bottom: calc(var(--dp-toolbar-space) + 8px + var(--dp-phone-nav-height) + 6px);
+    --dp-menu-bottom: calc(var(--dp-toolbar-space) + var(--dp-phone-nav-height) + 6px);
     padding-bottom: var(--dp-toolbar-space);
+}
+.is-phone .dp-container.dp-phone-shell > .dp-header {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    gap: 12px;
+}
+.is-phone .dp-phone-shell > .dp-header .dp-header-top > .dp-nav-date.dp-header-date-compact,
+.is-phone .dp-phone-shell > .dp-header .dp-nav-buttons-group {
+    height: 44px;
+}
+.is-phone .dp-phone-shell > .dp-header .dp-nav-buttons-group > button {
+    min-height: 38px;
+}
+.is-phone .dp-phone-shell > .dp-header .dp-header-actions > button.dp-add-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 50%;
 }
 .is-phone .dp-container.dp-phone-shell > .dp-bottom-bar {
     order: 1;
     height: var(--dp-phone-nav-height);
+    margin: 8px clamp(12px, 7vw, 28px) 0;
     gap: 10px;
 }
 .is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-nav {
@@ -3969,7 +3989,7 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     -webkit-backdrop-filter: var(--dp-glass-blur);
 }
 .is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-more {
-    flex: 0 0 60px;
+    flex: 0 0 var(--dp-phone-nav-height);
 }
 .is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-nav > .dp-tab {
     height: 100%;
