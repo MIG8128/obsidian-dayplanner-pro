@@ -4133,7 +4133,6 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     --dp-lane-height: 18px;
     gap: 0;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 3px;
 }
 .dp-compact-shell .dp-monthly-compact .dp-grid-calendar {
     grid-template-rows: repeat(var(--dp-week-count, 5), minmax(64px, 1fr));
