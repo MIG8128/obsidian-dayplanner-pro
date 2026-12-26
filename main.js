@@ -3871,9 +3871,7 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
    Compact shell (.dp-compact-shell root): the combined view on phones and the Sidebar Day Planner Pro view.
    .dp-phone-shell is added on phones only; desktop/tablet tabs and code blocks never match these rules.
    ------------------------------------------------------------- */
-/* View navigation (.dp-bottom-bar, named for where it used to be): the top row, above the header's date and week
-   strip, so it never meets Obsidian's own mobile toolbar at the bottom. Moved by flex order only: in the DOM it stays the
-   last row, which the panes and the current-task bar are inserted before (views.ts).
+/* Compact navigation stays above the header except on phones, where it follows the current-task bar.
    Two islands side by side: [Daily | List | Monthly | Board] and [\u22EF More] */
 .dp-container.dp-compact-shell > .dp-bottom-bar {
     order: -2;
@@ -3955,7 +3953,34 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
 /* Phones: the last row (timeline, current-task bar) clears Obsidian's toolbar, which overlays the view's bottom edge */
 .is-phone .dp-container.dp-phone-shell {
     box-sizing: border-box; /* height: 100% includes the padding */
-    padding-bottom: calc(var(--mobile-navbar-height, 48px) + env(safe-area-inset-bottom, 6px));
+    --dp-toolbar-space: calc(var(--mobile-navbar-height, 48px) + env(safe-area-inset-bottom, 6px));
+    --dp-phone-nav-height: 48px;
+    --dp-menu-bottom: calc(var(--dp-toolbar-space) + 8px + var(--dp-phone-nav-height) + 6px);
+    padding-bottom: var(--dp-toolbar-space);
+}
+.is-phone .dp-container.dp-phone-shell > .dp-bottom-bar {
+    order: 1;
+    height: var(--dp-phone-nav-height);
+    gap: 10px;
+}
+.is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-nav {
+    border-radius: 999px;
+    backdrop-filter: var(--dp-glass-blur);
+    -webkit-backdrop-filter: var(--dp-glass-blur);
+}
+.is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-more {
+    flex: 0 0 60px;
+}
+.is-phone .dp-phone-shell > .dp-bottom-bar > .dp-bottom-nav > .dp-tab {
+    height: 100%;
+    border-radius: 999px;
+    padding-inline: 4px;
+}
+.is-phone .dp-phone-shell > .dp-day-picker {
+    top: auto !important; /* override the inline position below the compact tab */
+    bottom: var(--dp-menu-bottom);
+    transform-origin: bottom left;
+    z-index: 101;
 }
 /* One low row: the view tabs are text only, More is its \u22EF icon only */
 .dp-compact-shell .dp-bottom-nav > .dp-tab {
@@ -10177,7 +10202,10 @@ body.dp-touch-ui .dp-calendars-all {
 }
 /* Phones: stay clear of Obsidian's own bottom toolbar, which overlays the view's bottom edge */
 .is-phone .dp-phone-shell > .dp-more-sheet {
-    max-height: calc(100% - var(--dp-more-top, 52px) - 8px - var(--mobile-navbar-height, 48px) - env(safe-area-inset-bottom, 6px));
+    top: auto;
+    bottom: var(--dp-menu-bottom);
+    max-height: calc(100% - var(--dp-menu-bottom) - 8px);
+    transform-origin: bottom right;
 }
 .dp-more-sheet.is-entering {
     animation: dp-popover-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
