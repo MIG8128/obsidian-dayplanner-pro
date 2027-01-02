@@ -4778,6 +4778,13 @@ body:is(.dp-touch-ui, .is-mobile) .dp-container.dp-compact-shell {
     backdrop-filter: var(--dp-panel-blur);
     border: 1px solid var(--dp-glass-border);
     border-radius: var(--dp-panel-radius);
+}
+/* The drawer scrolls flush against both panels. Keep the highlight inside each rounded
+   edge so its scroll box never cuts a dark rectangle out of the theme's drop shadow. */
+.dp-side-drawer > :is(.dp-drawer-calendar, .dp-drawer-panels) {
+    box-shadow: var(--dp-control-rim);
+}
+.dp-container > .dp-more-sheet {
     box-shadow: var(--g-panel-shadow, var(--dp-glass-shadow-lg));
 }
 .dp-side-drawer:not(.dp-sheet-drawer) {
