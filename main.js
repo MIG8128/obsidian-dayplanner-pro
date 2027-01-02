@@ -2356,6 +2356,7 @@ button.dp-task-sync-marker.is-active:hover {
 .dp-modal-header h2 {
     margin: 0;
     font-size: 1.25em;
+    color: var(--text-normal);
 }
 .dp-modal-form {
     display: flex;
@@ -2390,7 +2391,7 @@ button.dp-task-sync-marker.is-active:hover {
 .dp-modal-tasks-section > summary {
     font-size: 0.85em;
     font-weight: 600;
-    color: var(--text-accent);
+    color: var(--text-normal);
     cursor: pointer;
 }
 .dp-modal-tasks-section[open] > summary {
@@ -3485,8 +3486,9 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
 }
 
 /* -------------------------------------------------------------
-   Frosted modals & quick-add menus (scoped to this plugin's UI only)
+   Frosted modals & quick-add menus. Match PlannerModal's container to keep the rim on mobile.
    ------------------------------------------------------------- */
+body:not(.is-native-sheet) .modal-container.dp-modal-no-dim > .modal,
 .modal:has(.dp-modal-buttons, .dp-selector-modal-tabs),
 .modal.dp-shortcut-modal,
 .menu.dp-glass-menu {
@@ -3496,9 +3498,10 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     border: 1px solid var(--dp-glass-border);
     box-shadow: var(--dp-glass-shadow-lg), inset 0 1px 0 var(--dp-glass-highlight);
 }
+body:not(.is-native-sheet) .modal-container.dp-modal-no-dim > .modal,
 .modal:has(.dp-modal-buttons, .dp-selector-modal-tabs),
 .modal.dp-shortcut-modal {
-    border-radius: var(--modal-radius, 16px);
+    border-radius: var(--dp-panel-radius);
 }
 /* Lighter dimming so the frost actually picks up the workspace behind it */
 .modal-container:has(.dp-modal-buttons, .dp-selector-modal-tabs, .dp-shortcut-modal) > .modal-bg {
@@ -3887,15 +3890,20 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
 /* Compact spans its pane. Only the main phone view shares a row with native controls. */
 .dp-container.dp-compact-shell {
     --dp-toolbar-space: 0px;
-    --dp-nav-height: 48px;
+    --dp-header-control: 32px;
+    --dp-nav-height: 36px;
     --dp-menu-bottom: calc(var(--dp-toolbar-space) + var(--dp-nav-height) + 6px);
+}
+body:is(.dp-touch-ui, .is-mobile) .dp-container.dp-compact-shell {
+    --dp-header-control: 36px;
+    --dp-nav-height: 40px;
 }
 .dp-container.dp-compact-shell > .dp-bottom-bar {
     order: 1;
     flex-shrink: 0;
     display: flex;
     height: var(--dp-nav-height);
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     z-index: 30;
 }
 .dp-bottom-bar > .dp-bottom-nav {
@@ -3903,7 +3911,7 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     min-width: 0;
     gap: 2px;
     margin: 0;
-    padding: 3px;
+    padding: 2px;
     border: 1px solid var(--dp-glass-border);
     border-radius: 999px;
     background-color: var(--dp-glass-bg);
@@ -3953,6 +3961,10 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     --dp-toolbar-space: calc(var(--mobile-navbar-height, 48px) + env(safe-area-inset-bottom, 6px));
     padding-bottom: var(--dp-toolbar-space);
 }
+/* Obsidian's floating navbar covers the centre of the screen. Use the same offsets as Goguryeo. */
+.is-phone:has(.mobile-navbar) .dp-container.dp-compact-shell {
+    --dp-toolbar-space: calc(var(--navbar-bottom-offset, env(safe-area-inset-bottom, 0px)) - var(--keyboard-height, 0px) + var(--navbar-height, 52px) + 6px);
+}
 /* The drawer has its own available height, clear of the main tab's toolbar. */
 .is-phone :is(.workspace-drawer, .mod-sidedock) .dp-container.dp-compact-shell:not(.dp-phone-shell) {
     --dp-toolbar-space: 0px;
@@ -3962,37 +3974,40 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     background: transparent;
     border: none;
     box-shadow: none;
-    gap: 12px;
+    padding: 6px 8px;
+    gap: 6px;
 }
 .dp-container.dp-compact-shell > .dp-header .dp-header-top > .dp-nav-date.dp-header-date-compact,
 .dp-container.dp-compact-shell > .dp-header :is(.dp-header-tools, .dp-board-toggle) {
-    height: 44px;
+    height: var(--dp-header-control);
     box-sizing: border-box;
 }
+.dp-container.dp-compact-shell > .dp-header :is(.dp-header-tools, .dp-board-toggle) {
+    gap: 1px;
+    padding: 2px;
+}
 .dp-container.dp-compact-shell > .dp-header :is(.dp-header-tools, .dp-board-toggle) > button {
-    height: 38px;
+    height: calc(var(--dp-header-control) - 6px);
 }
 .dp-container.dp-compact-shell > .dp-header .dp-header-actions > :is(button.dp-add-btn, button.dp-header-more) {
-    width: 44px;
-    min-width: 44px;
-    height: 44px;
+    width: var(--dp-header-control);
+    min-width: var(--dp-header-control);
+    height: var(--dp-header-control);
     border-radius: 50%;
 }
-.is-phone .dp-container.dp-phone-shell {
-    --dp-menu-bottom: var(--dp-toolbar-space);
-}
-/* Leave the native tabs/search pair and the native add button uncovered. */
 .is-phone .dp-container.dp-phone-shell > .dp-bottom-bar {
-    margin: 8px calc(min(7vw, 28px) + 54px) -54px calc(min(7vw, 28px) + 116px);
-    gap: 5px;
+    margin-inline: auto;
+    width: min(100%, 184px);
 }
-@media (max-width: 374px), (orientation: landscape) {
-    .is-phone .dp-container.dp-phone-shell {
-        --dp-menu-bottom: calc(var(--dp-toolbar-space) + 54px);
+/* Share the native controls' row only when the centre is free. */
+@media (min-width: 375px) and (orientation: portrait) {
+    .is-phone:not(:has(.mobile-navbar)) .dp-container.dp-phone-shell {
+        --dp-menu-bottom: var(--dp-toolbar-space);
     }
-    .is-phone .dp-container.dp-phone-shell > .dp-bottom-bar {
-        margin: 8px auto 0;
-        width: 184px;
+    .is-phone:not(:has(.mobile-navbar)) .dp-container.dp-phone-shell > .dp-bottom-bar {
+        width: auto;
+        margin: 8px calc(min(7vw, 28px) + 54px) calc(-30px - var(--dp-nav-height) / 2) calc(min(7vw, 28px) + 116px);
+        gap: 5px;
     }
 }
 .dp-container.dp-compact-shell > .dp-header .dp-header-actions > button.dp-header-more {
@@ -4018,8 +4033,8 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     display: inline-flex;
 }
 .dp-bottom-nav-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 17px;
+    height: 17px;
 }
 .dp-day-group-caret {
     display: inline-flex;
@@ -4085,17 +4100,27 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    gap: var(--size-4-2, 8px);
+    gap: 6px;
 }
 .dp-compact-shell .dp-header-top > .dp-nav-date.dp-header-date-compact {
     flex: 0 1 auto;
     min-width: 0;
     overflow: hidden;
-    padding: 0 var(--size-4-3, 12px) 0 var(--size-4-2, 8px);
+    padding: 0 10px 0 8px;
+    gap: 4px;
     font-size: var(--font-ui-small, 0.9em);
 }
 .dp-compact-shell .dp-header-top > .dp-header-actions {
     flex-shrink: 0;
+    gap: 6px;
+}
+@container dp-planner (max-width: 385px) {
+    .dp-compact-shell .dp-header-top.has-nav-arrows .dp-nav-date-icon {
+        display: none;
+    }
+    .dp-compact-shell .dp-header-top.has-nav-arrows .dp-nav-date.dp-header-date-compact {
+        font-size: var(--font-ui-smaller, 13px);
+    }
 }
 /* Phones with the < > buttons (swipes turned off): the "(Wk 41)" suffix makes room so the date itself stays readable */
 .dp-compact-shell .dp-header-top.has-nav-arrows .dp-nav-date-sub {
@@ -4119,7 +4144,7 @@ body.dp-hide-gcal-id .dataview.inline-field:has(> .inline-field-key[data-dv-key=
     align-items: center;
     justify-content: center;
     gap: 1px;
-    height: 40px;
+    height: var(--dp-header-control);
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -10226,14 +10251,11 @@ body.dp-touch-ui .dp-calendars-all {
     width: clamp(26px, calc(20cqw - 34px), 40px);
     padding: 0;
 }
-.dp-phone-shell .dp-header-tools > button {
-    width: 40px;
-}
 @container dp-planner (max-width: 340px) {
-    .dp-compact-shell:not(.dp-phone-shell) :is(.dp-header-top, .dp-header-actions) {
+    .dp-compact-shell :is(.dp-header-top, .dp-header-actions) {
         gap: 4px;
     }
-    .dp-compact-shell:not(.dp-phone-shell) .dp-header-top > .dp-nav-date.dp-header-date-compact {
+    .dp-compact-shell .dp-header-top > .dp-nav-date.dp-header-date-compact {
         padding-inline: 4px;
     }
 }
@@ -10637,32 +10659,32 @@ body.dp-touch-ui .dp-calendars-all {
    ------------------------------------------------------------- */
 /* Header: [date] \u2026 [\u2039 Today \u203A] [tools] [+] */
 body.dp-touch-ui .dp-header {
-    padding: 12px 14px;
-    gap: 10px;
+    padding: 8px 12px;
+    gap: 6px;
 }
 body.dp-touch-ui .dp-nav-date {
-    height: 40px;
-    padding: 0 16px 0 14px;
-    gap: 8px;
-    font-size: 1.05em;
+    height: 36px;
+    padding: 0 12px 0 10px;
+    gap: 6px;
+    font-size: var(--font-ui-medium, 15px);
 }
 body.dp-touch-ui .dp-nav-date-icon svg {
     width: 18px;
     height: 18px;
 }
 body.dp-touch-ui .dp-header-actions {
-    gap: 10px;
+    gap: 6px;
 }
 body.dp-touch-ui .dp-nav-buttons-group,
 body.dp-touch-ui .dp-header-tools {
-    height: 46px;
-    gap: 4px;
-    padding: 3px;
+    height: 38px;
+    gap: 2px;
+    padding: 2px;
 }
 body.dp-touch-ui .dp-nav-buttons-group > button,
 body.dp-touch-ui .dp-header-tools > button {
-    height: 38px;
-    min-width: 38px;
+    height: 32px;
+    min-width: 36px;
     padding: 0 14px;
     font-size: var(--font-ui-medium, 15px);
 }
@@ -10687,9 +10709,9 @@ body.dp-touch-ui .dp-zoom-toggle svg {
     height: 20px;
 }
 body.dp-touch-ui .dp-header-actions > button.dp-add-btn {
-    width: 46px;
-    min-width: 46px;
-    height: 46px;
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
 }
 body.dp-touch-ui .dp-add-btn svg {
     width: 22px;
@@ -10703,6 +10725,10 @@ body.dp-touch-ui .dp-zoom-slider-floating {
 body.dp-touch-ui .dp-zoom-slider-floating span:first-child {
     width: 36px;
     height: 36px;
+}
+body.dp-touch-ui .dp-header-tools > .dp-zoom-slider-floating,
+body.dp-touch-ui .dp-header-tools > .dp-zoom-slider-floating span:first-child {
+    height: 32px;
 }
 body.dp-touch-ui .dp-zoom-slider-floating:is(.is-open, :focus-within) {
     width: 197px;
@@ -10737,6 +10763,12 @@ body.dp-touch-ui .dp-tabs:not(.dp-bottom-nav) {
 body.dp-touch-ui .dp-tabs:not(.dp-bottom-nav) > .dp-tab {
     height: 38px;
     font-size: 0.92em;
+}
+body.dp-touch-ui .dp-header .dp-tabs:not(.dp-bottom-nav) {
+    padding-block: 2px;
+}
+body.dp-touch-ui .dp-header .dp-tabs:not(.dp-bottom-nav) > .dp-tab {
+    height: 32px;
 }
 body.dp-touch-ui .dp-header-top.has-inline-tabs > .dp-tabs > .dp-tab {
     padding: 0 clamp(10px, 1.4cqw, 18px);
@@ -11088,25 +11120,15 @@ body.dp-touch-ui .dp-settings .dp-tabs > .dp-tab {
     }
 }
 
-/* Compact sidebar view (Dayloom Compact on a tablet or touch laptop): one step up, its header row still fits */
-body.dp-touch-ui .dp-compact-shell .dp-header-tools {
-    height: 40px;
-}
+/* Compact touch controls share the shell's heights. Keep the arrows wide enough to tap. */
 body.dp-touch-ui .dp-compact-shell .dp-header-tools > button {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
+    width: clamp(26px, calc(20cqw - 34px), 34px);
+    min-width: 26px;
     padding: 0;
 }
-body.dp-touch-ui .dp-compact-shell .dp-header-actions > button {
-    width: 36px;
-    min-width: 36px;
-    height: 36px;
-}
-body.dp-touch-ui .dp-compact-shell .dp-header-actions > button.dp-add-btn {
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
+body.dp-touch-ui .dp-compact-shell .dp-header-actions svg {
+    width: 18px;
+    height: 18px;
 }
 body.dp-touch-ui .dp-compact-shell .dp-header-actions > .dp-zoom-slider-floating,
 body.dp-touch-ui .dp-compact-shell .dp-zoom-slider-floating {
@@ -11120,12 +11142,6 @@ body.dp-touch-ui .dp-compact-shell .dp-zoom-slider-floating span:first-child {
 body.dp-touch-ui .dp-compact-shell :is(.dp-header-actions > .dp-zoom-slider-floating, .dp-header-tools > .dp-zoom-slider-floating).is-open {
     width: 176px;
 }
-body.dp-touch-ui .dp-compact-shell .dp-header-top > .dp-nav-date.dp-header-date-compact {
-    height: 36px;
-}
-body.dp-touch-ui .dp-compact-shell .dp-header {
-    padding: 10px 12px;
-}
 body.dp-touch-ui .dp-day-picker > .dp-tabs.dp-day-picker-tabs {
     padding: 0;
     gap: 2px;
@@ -11135,11 +11151,8 @@ body.dp-touch-ui .dp-day-picker > .dp-tabs.dp-day-picker-tabs > .dp-tab {
     font-size: 13.5px;
 }
 body.dp-touch-ui .dp-compact-shell .dp-bottom-nav-icon svg {
-    width: 20px;
-    height: 20px;
-}
-body.dp-touch-ui .dp-compact-shell .dp-date-strip > .dp-date-pill {
-    height: 48px;
+    width: 18px;
+    height: 18px;
 }
 body.dp-touch-ui .dp-compact-shell .dp-board-toggle > .dp-board-toggle-btn {
     width: 36px;
@@ -11219,7 +11232,8 @@ body.goguryeo-power-saving .dp-drawer-modes-thumb { transition: none; }
     border: none;
     box-shadow: var(--dp-glass-thumb-shadow);
 }
-.modal button.dp-modal-btn.is-primary,
+/* Scope the action variants above the theme's generic neutral modal button rule. */
+.modal-container .modal .modal-content .dp-modal-buttons button.dp-modal-btn.is-primary,
 .dp-header-actions > button.dp-add-btn,
 .dp-side-drawer button.dp-drawer-card-action:hover {
     color: var(--text-on-accent);
@@ -11228,17 +11242,19 @@ body.goguryeo-power-saving .dp-drawer-modes-thumb { transition: none; }
     box-shadow: var(--dp-control-rim), 0 2px 8px color-mix(in srgb, var(--interactive-accent) 25%, transparent);
 }
 /* Brightness, not --interactive-accent-hover: many themes set that equal to the accent, so hover showed nothing */
-.modal button.dp-modal-btn.is-primary:hover:not(:disabled),
+.modal-container .modal .modal-content .dp-modal-buttons button.dp-modal-btn.is-primary:hover:not(:disabled),
 .dp-header-actions > button.dp-add-btn:hover {
     background: var(--dp-glass-gloss-hover), var(--interactive-accent);
     filter: brightness(1.06);
 }
-.modal button.dp-modal-btn.is-danger {
+.modal-container .modal .modal-content .dp-modal-buttons button.dp-modal-btn.is-danger {
+    color: var(--text-error);
     background: var(--dp-glass-gloss), color-mix(in srgb, var(--color-red) 14%, transparent);
     border: none;
     box-shadow: var(--dp-control-rim);
 }
-.modal button.dp-modal-btn.is-danger:hover:not(:disabled) {
+.modal-container .modal .modal-content .dp-modal-buttons button.dp-modal-btn.is-danger:hover:not(:disabled) {
+    color: var(--text-on-accent);
     background: var(--dp-glass-gloss-hover), var(--color-red);
     border: none;
     box-shadow: var(--dp-control-rim), 0 2px 8px color-mix(in srgb, var(--color-red) 25%, transparent);
@@ -11294,17 +11310,23 @@ body.dp-touch-ui .dp-sheet-zoom > .dp-zoom-slider-floating:is(.is-open, :focus-w
 .modal :is(.dp-modal-header, .dp-modal-buttons) {
     border-color: var(--dp-glass-border);
 }
-.modal :is(.dp-modal-input, .dp-modal-select, .dp-modal-textarea, .dp-modal-file-input, .dp-selector-modal-search) {
+.modal-container .modal .modal-content :is(.dp-modal-input, .dp-modal-select, .dp-modal-textarea, .dp-modal-file-input, .dp-selector-modal-search) {
     background-color: var(--dp-glass-well);
     border: 1px solid var(--dp-glass-border);
-    border-radius: 8px;
+    border-radius: 10px;
     box-shadow: var(--dp-glass-well-shadow);
 }
-.modal :is(.dp-modal-input, .dp-modal-select, .dp-modal-textarea):focus {
+.modal-container .modal .modal-content :is(.dp-modal-input, .dp-modal-select, .dp-modal-textarea):focus {
     border-color: var(--interactive-accent);
     box-shadow: var(--dp-glass-well-shadow), 0 0 0 1px var(--interactive-accent);
 }
-.modal :is(.dp-modal-tasks-section, .dp-modal-priority-option, .dp-modal-choice-card, .dp-review-row, .dp-kbd) {
+.modal .dp-modal-tasks-section {
+    background: var(--dp-card-bg);
+    border: none;
+    border-radius: var(--dp-card-radius);
+    box-shadow: var(--dp-control-rim);
+}
+.modal :is(.dp-modal-priority-option, .dp-modal-choice-card, .dp-review-row, .dp-kbd) {
     background: var(--dp-glass-thumb);
     border: none;
     box-shadow: var(--dp-glass-thumb-shadow);
